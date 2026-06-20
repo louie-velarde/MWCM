@@ -1,3 +1,6 @@
+import java.util.Properties
+import kotlin.apply
+
 plugins {
     alias(libs.plugins.android.application)
 }
@@ -33,10 +36,25 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-}
 
-if (project.file("signing.gradle").exists()) {
-    apply(from = "signing.gradle")
+    val signingFile = project.file("signing.properties")
+    if (signingFile.exists()) {
+        signingConfigs {
+            create("release") {
+                val props = Properties().apply { signingFile.inputStream().use { load(it) } }
+                storeFile = file(props["storeFile"] as String)
+                storePassword = props["storePassword"] as String
+                keyAlias = props["keyAlias"] as String
+                keyPassword = props["keyPassword"] as String
+            }
+        }
+
+        buildTypes {
+            release {
+                signingConfig = signingConfigs["release"]
+            }
+        }
+    }
 }
 
 dependencies {
