@@ -1,5 +1,5 @@
 [versions]
-agp = "9.4.0"
+agp = "9.5.3"
 #noinspection NewerVersionAvailable
 gson = "2.7"
 xposed = "82"
