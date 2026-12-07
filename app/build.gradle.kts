@@ -6,6 +6,7 @@ plugins {
 }
 
 android {
+    enableKotlin = false
     namespace = "me.velc.mwcm"
     compileSdk {
         version = release(37) {
